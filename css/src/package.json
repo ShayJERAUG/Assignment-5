@@ -1,0 +1,13 @@
+{
+  "name": "tidewater-tt-css",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tailwind CSS build for the Tidewater TT website (CPTR331 Assignment 5)",
+  "scripts": {
+    "build": "tailwindcss -c ./tailwind.config.js -i ./input.css -o ../styles.min.css --minify",
+    "watch": "tailwindcss -c ./tailwind.config.js -i ./input.css -o ../styles.min.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

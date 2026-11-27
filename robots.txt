@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tidewater-tt.pages.dev/sitemap.xml

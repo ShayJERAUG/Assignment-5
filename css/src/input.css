@@ -1,0 +1,103 @@
+/* Tidewater TT: Tailwind source. Compiled to ../styles.min.css (see package.json). */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    @apply scroll-smooth antialiased;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-white font-sans text-base leading-relaxed text-neutral-700;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display font-semibold tracking-tight text-neutral-900;
+  }
+  h1 { @apply text-4xl leading-tight md:text-5xl lg:text-6xl; }
+  h2 { @apply text-3xl leading-tight md:text-4xl; }
+  h3 { @apply text-xl md:text-2xl; }
+  a { @apply text-brand-700 underline-offset-4; }
+  a:hover { @apply text-brand-900; }
+  :focus-visible {
+    @apply outline outline-[3px] outline-offset-2 outline-brand-600;
+  }
+  /* Respect users who ask for less motion. */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ---------- Reusable components ---------- */
+@layer components {
+  /* Layout */
+  .container-page { @apply mx-auto w-full max-w-page px-5 sm:px-8; }
+  .section { @apply py-16 md:py-24; }
+  .section-alt { @apply bg-neutral-50; }
+  .eyebrow { @apply mb-4 text-sm font-semibold uppercase tracking-widest text-brand-700; }
+  .lead { @apply max-w-prose text-lg text-neutral-600 md:text-xl; }
+  .prose-demo { @apply max-w-prose space-y-4; }
+
+  /* Accessibility helper: skip link becomes visible on focus */
+  .skip-link {
+    @apply absolute left-4 top-0 z-50 -translate-y-full rounded-b-lg bg-brand-800 px-4 py-3 font-medium text-white no-underline transition-transform focus:translate-y-0;
+  }
+  .skip-link:hover { @apply text-white; }
+
+  /* Header and navigation */
+  .site-header { @apply sticky top-0 z-40 border-b border-neutral-200 bg-white/95 backdrop-blur; }
+  .brand { @apply flex items-center gap-3 font-display text-xl font-semibold text-neutral-900 no-underline; }
+  .brand:hover { @apply text-brand-700; }
+  .nav-toggle { @apply inline-flex h-11 w-11 items-center justify-center rounded-lg border border-neutral-300 text-neutral-800 hover:bg-neutral-50 md:hidden; }
+  .primary-nav { @apply absolute inset-x-0 top-full border-b border-neutral-200 bg-white px-5 py-4 shadow-sm md:static md:border-0 md:bg-transparent md:p-0 md:shadow-none; }
+  .nav-list { @apply flex flex-col gap-1 md:flex-row md:items-center md:gap-1; }
+  .nav-link { @apply block rounded-lg px-3 py-2 text-sm font-medium text-neutral-700 no-underline transition-colors hover:bg-neutral-100 hover:text-neutral-900; }
+  .nav-link[aria-current='page'] { @apply bg-brand-50 text-brand-800; }
+  .nav-cta { @apply mt-2 md:ml-2 md:mt-0; }
+
+  /* Buttons */
+  .btn { @apply inline-flex min-h-[2.75rem] items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold no-underline transition duration-200 disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-primary { @apply bg-brand-700 text-white hover:bg-brand-900 hover:text-white; }
+  .btn-secondary { @apply border border-neutral-300 bg-white text-neutral-900 hover:border-neutral-900 hover:text-neutral-900; }
+
+  /* Cards and media */
+  .card { @apply flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white transition duration-300 hover:-translate-y-0.5 hover:shadow-md; }
+  .card-body { @apply flex flex-1 flex-col gap-3 p-6; }
+  .media-frame { @apply overflow-hidden rounded-2xl bg-neutral-100; }
+  .tag { @apply inline-block w-fit rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-brand-800; }
+
+  /* Stats */
+  .stat-num { @apply block font-display text-5xl font-semibold text-brand-700; }
+  .stat-label { @apply mt-2 block text-sm text-neutral-600; }
+
+  /* Events: filter + modal */
+  .filter-btn { @apply min-h-[2.5rem] rounded-full border border-neutral-300 bg-white px-5 py-2 text-sm font-medium text-neutral-800 transition-colors hover:border-neutral-900; }
+  .filter-btn[aria-pressed='true'] { @apply border-brand-700 bg-brand-700 text-white; }
+  .modal-backdrop { @apply fixed inset-0 z-50 flex items-end justify-center bg-neutral-900/60 p-0 sm:items-center sm:p-6; }
+  .modal-panel { @apply relative max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-t-2xl bg-white p-6 shadow-xl sm:rounded-2xl sm:p-8; }
+
+  /* Forms */
+  .field { @apply block w-full rounded-lg border border-neutral-500 bg-white px-4 py-3 text-base text-neutral-900 placeholder:text-neutral-500; }
+  .field[aria-invalid='true'] { @apply border-red-700 bg-red-50; }
+  .field-label { @apply mb-1.5 block text-sm font-semibold text-neutral-900; }
+  .field-hint { @apply mt-1 text-sm text-neutral-600; }
+  .field-error { @apply mt-1 min-h-[1.25rem] text-sm font-medium text-red-800; }
+  .form-status { @apply rounded-lg px-4 py-3 text-sm font-medium; }
+  .form-status-ok { @apply bg-brand-50 text-brand-900; }
+  .form-status-error { @apply bg-red-50 text-red-900; }
+
+  /* Footer */
+  .site-footer { @apply border-t border-neutral-200 bg-neutral-50; }
+  .footer-link { @apply text-neutral-700 no-underline hover:text-brand-800 hover:underline; }
+}
+
+/* The hidden attribute must always win (used by the events filter, modal and mobile nav). */
+[hidden] {
+  display: none !important;
+}
