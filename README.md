@@ -203,16 +203,6 @@ All six pages pass the W3C Nu HTML Checker with **zero errors and zero warnings*
 
 Every image comes in widths with matching names, for example `gallery-3-400.webp`, `gallery-3-800.webp`, `gallery-3-1200.webp` plus `.jpg` versions. To use your own photos, export them at the same widths and keep the filenames; no HTML changes are needed. Update the `alt` text and captions to match your photos.
 
-## 11. Deployment steps (summary)
-
-1. Run `npm install` and `npm run build` in `css/src`; commit `css/styles.min.css`.
-2. Create a GitHub repository, then push the site (the top-level folder is the repository root).
-3. In Cloudflare: **Workers & Pages > Create > Pages > Connect to Git**, select the repo, framework preset *None*, build command empty, output directory `/`.
-4. Open the `*.pages.dev` URL, confirm headers in DevTools > Network (`cache-control`, `cf-cache-status`).
-5. Replace the Formspree placeholder, bump `?v=`, push again.
-
-The full step-by-step guide, including the with/without-CDN Lighthouse method and screenshots to capture, is in the separate deployment guide.
-
-## 12. Credits
+## 11. Credits
 
 Original design and code. Fonts: Fraunces and Inter (Google Fonts, SIL Open Font License). Illustrations: generated for this project.
